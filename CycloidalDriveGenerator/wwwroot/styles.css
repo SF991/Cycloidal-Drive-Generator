@@ -1,0 +1,8 @@
+#Generate-btn { /*chnages look of button */
+    background-color: darkcyan;
+    color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
