@@ -11,7 +11,8 @@ The owner is a junior engineer rebuilding their coding skills. The learning focu
 - **Git/GitHub is Claude's job** when asked (commits, pushes, `.gitignore`). Write clear commit messages.
 - **Never add Claude attribution** (co-author trailers, "Generated with Claude Code") to commits, PRs or files.
 - **Keep the Obsidian concept notes updated every session**, at `../../../All Notes Obsidian Vault/All Notes/Cycloidal Drive Web App/Notes/` (relative to this file). Add a note per new concept, link it from `Cycloidal Web App - Index.md`, record misconceptions in `> [!warning] Misconception I had` callouts, and write in UK English. Don't use the note name `Cycloidal Drive`, because it already exists (the hardware note).
-- **`ALGORITHMS.md` is the record of every formula the generator uses.** When the user describes or implements a formula, write it there (formula, source, assumptions, status, where it is in the code) and add a change-log entry. Claude may edit this file, since it's documentation, not code. **No emojis in `ALGORITHMS.md`**: use plain words for statuses (Planned / In progress / Done).
+- **`ALGORITHMS.md` contains ONLY the formulas and why each is used** (plus a symbols table and sources). No statuses, code notes, test cases, material data, change logs or to-dos. **Everything else goes in Obsidian**: explanations in `Formulas Used.md`; material data, test cases, research items and deferred features in `Generator Design Notes.md` (both in the vault's `Cycloidal Drive Web App` folder). Claude may edit `ALGORITHMS.md`, since it's documentation, not code.
+- **No emojis** anywhere: not in `ALGORITHMS.md`, not in the Obsidian notes, not in chat.
 - The course material (phase guides, maths primer with the disc profile equations) lives in `Home Projects/Cycloidal Drive Web App/`. Its `CLAUDE.md` has the full teaching rules.
 
 ## Commands
