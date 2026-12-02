@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CycloidalDriveGenerator", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CycloidalDrive.Calculate", "CycloidalDrive.Calculate\CycloidalDrive.Calculate.csproj", "{92A6BEAB-AB88-456E-86C3-8D5969B5E348}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CycloidalDrive.Tests", "CycloidalDrive.Tests\CycloidalDrive.Tests.csproj", "{335BB623-D1DB-4306-9D06-C5F7460F641E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{92A6BEAB-AB88-456E-86C3-8D5969B5E348}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{92A6BEAB-AB88-456E-86C3-8D5969B5E348}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{92A6BEAB-AB88-456E-86C3-8D5969B5E348}.Release|Any CPU.Build.0 = Release|Any CPU
+		{335BB623-D1DB-4306-9D06-C5F7460F641E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{335BB623-D1DB-4306-9D06-C5F7460F641E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{335BB623-D1DB-4306-9D06-C5F7460F641E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{335BB623-D1DB-4306-9D06-C5F7460F641E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

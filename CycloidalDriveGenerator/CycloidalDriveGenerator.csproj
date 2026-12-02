@@ -11,4 +11,8 @@
       <None Include="wwwroot\index.html" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\CycloidalDrive.Calculate\CycloidalDrive.Calculate.csproj" />
+    </ItemGroup>
+
 </Project>
