@@ -3,7 +3,7 @@ using Xunit;
 
 namespace CycloidalDrive.Tests;
 
-// dics calcs chcked agains my hand calcs
+// disc calcs checked against my hand calcs
 public class CycloidalDriveDiscsTests
 {
     [Fact]
@@ -20,9 +20,10 @@ public class CycloidalDriveDiscsTests
     [Theory]
     [InlineData(100, 10.0, 10, 2, Math.PI / 4, -0.375665)]
     [InlineData(58,  5.2,  15, 1, Math.PI / 4,  0.477345)]
-    public void Psi_MatchesHandCalcs(double D, double d, int n, double e, double t, double expectedPsi)
+    public void Psi_MatchesHandCalcs(double pinCircleDiameter, double pinDiameter, int n, double e,
+                                     double t, double expectedPsi)
     {
-        var p = new DriveParameters(D, d, 0, n, e);
+        var p = new DriveParameters(pinCircleDiameter, pinDiameter, 0, n, e);
 
         Assert.Equal(expectedPsi, CycloidalDisc.Psi(p, t), 6);
     }
@@ -32,10 +33,10 @@ public class CycloidalDriveDiscsTests
     [InlineData(100, 10.0, 10, 2, Math.PI / 4, 30.7692, -31.3635)]
     [InlineData(58,  5.2,  15, 1, 0,           25.4,     0.0)]
     [InlineData(58,  5.2,  15, 1, Math.PI / 4, 19.0107, -18.7356)]
-    public void ProfilePoint_MatchesHandCalcs(double D, double d, int N, double E, double t,
-                                              double expectedX, double expectedY)
+    public void ProfilePoint_MatchesHandCalcs(double pinCircleDiameter, double pinDiameter, int n, double e,
+                                              double t, double expectedX, double expectedY)
     {
-        var p = new DriveParameters(D, d, 0, N, E);
+        var p = new DriveParameters(pinCircleDiameter, pinDiameter, 0, n, e);
 
         Point2D point = CycloidalDisc.ProfilePoint(p, t);
 
