@@ -103,9 +103,9 @@ Each pin and lobe contact is treated as two cylinders in line contact, with the 
 
 ### Maximum pin force
 $$
-F_{max} \approx \frac{4\,T_{out}}{N R}
+F_{max} \approx \frac{4\,T_{out}}{E\,N\,(N-1)}
 $$
-Torque is shared unevenly between several pins at once. This approximation gives the load on the most heavily loaded pin. (Source to confirm: Blanche & Yang, cycloid drive force analysis.)
+Every contact force passes through the pitch point, which is $E(N-1)$ from the disc centre, so the largest moment arm is $E(N-1)$, not $R$. Each pin's load is proportional to its moment arm, and about half the pins carry load, so $T_{out} = F_{max}\,E(N-1)\,\tfrac{N}{4}$. Using $R$ as the arm (the earlier $4T/(NR)$) underestimates the force by a factor of $R / \big(E(N-1)\big)$, about 2 to 2.8 for these drives. (Source: Blanche & Yang, cycloid drive force analysis; checked against a numerical load-sharing model.)
 
 ### Effective modulus
 $$
@@ -115,15 +115,15 @@ Both surfaces deform under load. This combines the stiffness of the pin and the 
 
 ### Equivalent radius
 $$
-R_{eq} \approx 1.5\,R_r
+\frac{1}{R_{eq}} = \frac{1}{R_r} \pm \frac{1}{\rho}
 $$
-The exact value is $\frac{1}{R_{eq}} = \frac{1}{R_r} \pm \frac{1}{\rho}$, where $\rho$ is the lobe's local radius of curvature at the contact. $1.5R_r$ is a simplification that avoids calculating $\rho$ at every contact point.
+$\rho$ is the disc profile's local radius of curvature at the contact: $+$ where the profile is convex, $-$ where it is concave. At the most heavily loaded pins, $\rho$ is large compared with $R_r$, so $R_{eq}$ is close to $R_r$ (about $0.76$ to $1.1\,R_r$). Calculate it per pin from the real curvature. The earlier shortcut $R_{eq} \approx 1.5\,R_r$ is too large, and because $\sigma_{max} \propto 1/\sqrt{R_{eq}}$, it underestimates the stress.
 
 ### Allowable contact stress
 $$
 \sigma_{allow} = 1.67\,\sigma_y
 $$
-In line contact, the maximum shear stress is below the surface: $\tau_{max} \approx 0.30\,p_{max}$. Tresca yield occurs when $\tau_{max} = \sigma_y / 2$, giving $p_{max} \approx 1.67\,\sigma_y$ at first yield. Using $\sigma_y$ directly would be the wrong comparison (tension vs contact) and would oversize the disc by about $1.67^2 \approx 2.8$ times. Designing to first yield avoids permanent dents that cause backlash. (Source: K. L. Johnson, *Contact Mechanics*, 1985, ch. 4.)
+In line contact, the maximum shear stress is below the surface: $\tau_{max} \approx 0.30\,p_{max}$. Tresca yield occurs when $\tau_{max} = \sigma_y / 2$, giving $p_{max} \approx 1.67\,\sigma_y$ at first yield. Using $\sigma_y$ directly would be the wrong comparison (tension vs contact) and would oversize the disc by about $1.67^2 \approx 2.8$ times. Designing to first yield avoids permanent dents that cause backlash. Using von Mises instead of Tresca gives $1.79\,\sigma_y$; $1.67\,\sigma_y$ is the more conservative of the two. This is a static first-yield limit, not a fatigue (pitting) limit. (Source: K. L. Johnson, *Contact Mechanics*, 1985, ch. 4.)
 
 ### Design stress
 $$
