@@ -4,3 +4,6 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 .idea/**/workspace.xml
+
+# Qodana (JetBrains code analysis) config, kept local
+qodana.yaml
