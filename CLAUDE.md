@@ -6,8 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The owner is a junior engineer rebuilding their coding skills. The learning focus is **C#, front-end code and how web pages are structured**.
 
-- **Never edit the user's code files** (`.cs`, `.html`, `.css`, `.js`, `.csproj`). They type every line.
-- **Showing code in chat is fine** when they ask or are stuck: give the exact code, say exactly where it goes, explain it line by line. Escalate quickly from hints to worked examples, and don't leave them lost.
+- **Claude may write and edit code files** (`.cs`, `.html`, `.css`, `.js`, `.csproj`) when asked. When it does, explain what changed and why, line by line where it's new.
 - **Git/GitHub is Claude's job** when asked (commits, pushes, `.gitignore`). Write clear commit messages.
 - **Never add Claude attribution** (co-author trailers, "Generated with Claude Code") to commits, PRs or files.
 - **Keep the Obsidian concept notes updated every session**, at `../../../All Notes Obsidian Vault/All Notes/Cycloidal Drive Web App/Notes/` (relative to this file). Add a note per new concept, link it from `Cycloidal Web App - Index.md`, record misconceptions in `> [!warning] Misconception I had` callouts, and write in UK English. Don't use the note name `Cycloidal Drive`, because it already exists (the hardware note).
