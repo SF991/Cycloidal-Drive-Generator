@@ -18,6 +18,10 @@ The formulas the Cycloidal Drive Generator uses, and why each one is used.
 | $t$ | Curve parameter, $0 \le t \le 2\pi$ | rad |
 | $b$ | Disc thickness (Hertz contact length) | mm |
 | $d_p$ | Output pin diameter | mm |
+| $n_o$ | Number of output pins | – |
+| $D_o$ | Output pin circle diameter | mm |
+| $d_c$ | Centre hole (bearing bore) diameter | mm |
+| $r_{min}$ | Smallest distance from the disc centre to the profile | mm |
 | $T_{out}$ | Output torque | N·mm |
 | $E_1, \nu_1$ | Young's modulus, Poisson's ratio of the pin | MPa, – |
 | $E_2, \nu_2$ | Young's modulus, Poisson's ratio of the disc | MPa, – |
@@ -142,3 +146,34 @@ $$
 b = \frac{F_{max}\,E^*}{\pi\,R_{eq}\,\sigma_{design}^{2}}
 $$
 Set $\sigma_{max} = \sigma_{design}$ and solve for $b$: the thinnest disc whose contact stress stays within the design limit.
+
+---
+
+## 5. Output holes
+
+### Hole positions
+$$
+x_k = \frac{D_o}{2}\cos\!\left(\frac{2\pi k}{n_o}\right), \quad
+y_k = \frac{D_o}{2}\sin\!\left(\frac{2\pi k}{n_o}\right), \quad k = 0, 1, \dots, n_o - 1
+$$
+The output pins are equally spaced round a circle centred on the disc centre, so the holes are too. The first hole sits on the $+x$ axis.
+
+### Fit conditions
+Let $r_h = d_{hole}/2$ and $r_o = D_o/2$.
+
+$$
+r_o + r_h < r_{min}
+$$
+The holes must not break through the edge of the disc. $r_{min}$ is the bottom of the lobes, the narrowest part of the disc, found from the profile points.
+
+$$
+r_o - r_h > \frac{d_c}{2}
+$$
+The holes must not break into the centre (bearing) hole.
+
+$$
+2\,r_o \sin\!\left(\frac{\pi}{n_o}\right) > 2\,r_h
+$$
+Neighbouring hole centres are $2r_o\sin(\pi/n_o)$ apart, so that must be more than one hole diameter or the holes overlap.
+
+These are touching limits with no minimum wall thickness. A printable disc needs some material left between features.
