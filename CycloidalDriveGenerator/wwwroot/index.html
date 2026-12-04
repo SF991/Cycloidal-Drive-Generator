@@ -34,19 +34,21 @@
             <output id="pinCircleDiameterValue">58</output>
 
             <label for="pinDiameter">Pin diameter (mm)</label>
-            <input type="range" id="pinDiameter" min="2" max="12" step="0.1" value="5">
+            <input type="range" id="pinDiameter" min="1" max="12" step="0.1" value="5">
             <output id="pinDiameterValue">5</output>
             
         </fieldset>
 
         <fieldset>
             <legend>Eccentric</legend>
-            <label for="eccentricity">Eccentricity (mm)</label>
-            <input type="range" id="eccentricity" min="0.2" max="3" step="0.1" value="1">
-            <output id="eccentricityValue">1</output>
+            <!-- eccentricity is set as the ratio lambda = E x N / R, so it suits any size of disc -->
+            <label for="lambda">Eccentricity ratio, λ = E·N/R</label>
+            <input type="range" id="lambda" min="0.5" max="0.85" step="0.01" value="0.52">
+            <output id="lambdaValue">0.52</output>
+            <span>Eccentricity: <output id="eccentricityValue">–</output> mm</span>
 
             <label for="centreHoleDiameter">Centre hole diameter (mm)</label>
-            <input type="range" id="centreHoleDiameter" min="2" max="80" step="0.5" value="16">
+            <input type="range" id="centreHoleDiameter" min="0.5" max="80" step="0.5" value="16">
             <output id="centreHoleDiameterValue">16</output>
         </fieldset>
 
@@ -61,8 +63,35 @@
             <output id="outputPinDiameterValue">4</output>
 
             <label for="outputPinCircleDiameter">Output pin circle diameter (mm)</label>
-            <input type="range" id="outputPinCircleDiameter" min="5" max="180" step="0.5" value="34">
+            <input type="range" id="outputPinCircleDiameter" min="5" max="180" step="0.1" value="34">
             <output id="outputPinCircleDiameterValue">34</output>
+        </fieldset>
+
+        <fieldset>
+            <!-- what the disc has to carry and what it's made of: sets the thickness, not the shape -->
+            <legend>Load and material</legend>
+            <label for="inputTorque">Input torque (N·m)</label>
+            <input type="number" id="inputTorque" min="0.01" step="0.01" value="0.4">
+            <span>Output torque: <output id="outputTorqueValue">–</output> N·m</span>
+
+            <label for="discCount">Discs sharing the load</label>
+            <select id="discCount">
+                <option value="1" selected>1</option>
+                <option value="2">2 (180° apart)</option>
+            </select>
+
+            <!-- the material options are added by app.js, from the server's material list -->
+            <label for="discMaterial">Disc material</label>
+            <select id="discMaterial"></select>
+
+            <label for="pinMaterial">Housing pin material</label>
+            <select id="pinMaterial"></select>
+
+            <label for="safetyFactor">Target safety factor</label>
+            <input type="number" id="safetyFactor" min="1" step="0.05" value="1.25">
+
+            <label for="discThickness">Your disc thickness (mm)</label>
+            <input type="number" id="discThickness" min="0.5" step="0.5" value="5">
         </fieldset>
     </form>
 
@@ -77,8 +106,26 @@
         <h2>Results</h2>
         <p>Housing pins: <output id="result-pins">–</output></p>
         <p>Reduction ratio: <output id="result-ratio">–</output></p>
+        <p>Eccentricity: <output id="result-eccentricity">–</output> mm</p>
+        <p>Disc outer diameter: <output id="result-outer">–</output> mm</p>
         <p>Output hole diameter: <output id="result-hole">–</output> mm</p>
         <ul id="result-warnings"></ul>
+
+        <h3>Strength (Hertz contact stress)</h3>
+        <p>Output torque: <output id="result-output-torque">–</output> N·m
+            (<output id="result-torque-per-disc">–</output> N·m per disc)</p>
+        <p>Largest pin force: <output id="result-pin-force">–</output> N</p>
+        <p>Effective modulus, E*: <output id="result-modulus">–</output> MPa</p>
+        <p>Worst contact: <output id="result-contact-angle">–</output>° from the eccentric,
+            <output id="result-contact-force">–</output> N, R<sub>eq</sub> <output id="result-req">–</output> mm</p>
+        <p>Allowable contact stress: <output id="result-allowable">–</output> MPa
+            (<output id="result-limiting">–</output>)</p>
+        <p>Design stress (allowable ÷ target safety factor): <output id="result-design-stress">–</output> MPa</p>
+        <p><strong>Required thickness: <output id="result-required">–</output> mm</strong>
+            (recommended <output id="result-recommended">–</output> mm)</p>
+        <p>At your thickness: contact stress <output id="result-stress">–</output> MPa,
+            safety factor <output id="result-fos">–</output></p>
+        <ul id="strength-warnings"></ul>
     </section>
     
 </main>

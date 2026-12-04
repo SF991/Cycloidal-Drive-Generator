@@ -7,7 +7,13 @@ public static class DiscHoles
     // by E on each side, plus running clearance: d_hole = d_p + 2E + c
     public static double OutputHoleDiameter(DriveParameters p, HoleParameters h)
     {
-        return h.OutputPinDiameter + 2 * p.Eccentricity + p.PinClearance;
+        return HoleDiameterForPin(p, h.OutputPinDiameter);
+    }
+
+    // The same rule for any pin size, used when working out the hole limits.
+    public static double HoleDiameterForPin(DriveParameters p, double outputPinDiameter)
+    {
+        return outputPinDiameter + 2 * p.Eccentricity + p.PinClearance;
     }
 
     // Output holes are spaced evenly round a circle centred on the disc centre.

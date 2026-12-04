@@ -38,4 +38,20 @@ public static class CycloidalDisc
 
         return points;
     }
+
+    // How sharply the pin-centre path X = R cos t - E cos(Nt), Y = -R sin t + E sin(Nt) bends at t
+    // (the profile before it's moved inwards by Rr). Curvature = -(X'Y'' - Y'X'') / speed^3.
+    // Positive where the path bends towards the disc centre (the disc is convex there, like a lobe tip),
+    // negative where it bends away (concave, the valleys the pins sit in). Radius of curvature = 1 / |curvature|.
+    public static double PathCurvature(double r, int n, double e, double t)
+    {
+        double dx  = -r * Math.Sin(t) + n * e * Math.Sin(n * t);
+        double dy  = -r * Math.Cos(t) + n * e * Math.Cos(n * t);
+        double ddx = -r * Math.Cos(t) + n * n * e * Math.Cos(n * t);
+        double ddy =  r * Math.Sin(t) - n * n * e * Math.Sin(n * t);
+
+        double cross = dx * ddy - dy * ddx;
+        double speed = Math.Sqrt(dx * dx + dy * dy);
+        return -cross / (speed * speed * speed);
+    }
 }

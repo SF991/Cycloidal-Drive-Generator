@@ -1,26 +1,77 @@
 ﻿namespace CycloidalDrive.Calculate;
 
-// Puts the whole disc together: profile, holes, results and design checks.
+// Puts the whole disc together: limits, profile, holes and results.
 public static class CalculateAll
 {
-    public static DiscDesign Design(DriveParameters p, HoleParameters h, int stepsPerLobe)
+    // Each step limits one input using the ones already settled, in the order they depend
+    // on each other: housing pins -> Lambda (so E) -> profile -> centre hole -> output pin count
+    // -> output pin diameter -> output pin circle. A value outside its range is moved to the
+    // nearest allowed value, so the design is always smooth and every hole has its walls.
+    public static DiscDesign Design(DesignRequest request, int stepsPerLobe)
     {
+        double r         = request.PinCircleDiameter / 2;
+        int    n         = request.PinCount;
+        double clearance = request.PinClearance;
+
+        // 1. Housing pins: must not overlap their neighbours.
+        double maxPinDiameter = DesignLimits.MaxPinDiameter(r, n, clearance);
+        double pinDiameter    = Math.Min(request.PinDiameter, maxPinDiameter);
+        double rr             = pinDiameter / 2 + clearance;
+
+        // 2. Lambda = E*N/R: inside 0.5 to 0.85, and low enough that the lobe tips don't undercut.
+        double maxLambda = DesignLimits.MaxLambda(r, n, rr);
+        double minLambda = Math.Min(DesignLimits.LambdaMin, maxLambda);
+        double lambda    = Math.Clamp(request.Lambda, minLambda, maxLambda);
+        double e         = DesignLimits.EccentricityFromLambda(r, n, lambda);
+
+        var p = new DriveParameters(request.PinCircleDiameter, pinDiameter, clearance, n, e);
+
+        // 3. The profile, and how far its edge is from the centre at the narrowest and widest points.
         List<Point2D> profile = CycloidalDisc.GenerateProfile(p, stepsPerLobe);
-        Hole centreHole       = DiscHoles.CentreHole(h);
-        List<Hole> outputHoles = DiscHoles.OutputHoles(p, h);
-        double holeDiameter   = DiscHoles.OutputHoleDiameter(p, h);
+        double rMin = profile.Min(Radius);
+        double rMax = profile.Max(Radius);
+
+        // 4. Centre hole: must leave room for a ring of the smallest output holes.
+        double rhSmallest  = DiscHoles.HoleDiameterForPin(p, DesignLimits.MinOutputPinDiameter) / 2;
+        double maxCentre   = DesignLimits.MaxCentreHoleDiameter(rMin, rhSmallest);
+        double centre      = Math.Min(request.CentreHoleDiameter, maxCentre);
+        double rc          = centre / 2;
+
+        // 5. Output pin count: as many as fit side by side at the smallest pin size.
+        int maxCount = DesignLimits.MaxOutputPinCount(rMin, rhSmallest);
+        int count    = Math.Clamp(request.OutputPinCount, 1, maxCount);
+
+        // 6. Output pin diameter: the biggest that fits between centre hole, edge and neighbours.
+        double maxOutputPin = DesignLimits.MaxOutputPinDiameter(p, rMin, rc, count);
+        double outputPin    = Math.Min(request.OutputPinDiameter, maxOutputPin);
+        double rh           = DiscHoles.HoleDiameterForPin(p, outputPin) / 2;
+
+        // 7. Output pin circle: between the centre hole and the edge, wide enough for the holes to clear each other.
+        var (minCircle, maxCircle) = DesignLimits.OutputPinCircleRange(rMin, rc, rh, count);
+        double circle = Math.Clamp(request.OutputPinCircleDiameter, minCircle, maxCircle);
+
+        var h = new HoleParameters(count, outputPin, circle, centre);
+
+        var limits = new ControlLimits(
+            maxPinDiameter, minLambda, maxLambda, maxCentre, maxCount, maxOutputPin, minCircle, maxCircle);
 
         var results = new DriveResults(
             HousingPins: p.PinCount,
             Ratio: p.Ratio,
-            OutputHoleDiameter: holeDiameter,
+            Eccentricity: e,
+            DiscOuterDiameter: 2 * rMax,
+            OutputHoleDiameter: 2 * rh,
             Warnings: DesignChecks(p, h, profile));
 
-        return new DiscDesign(profile, centreHole, outputHoles, results);
+        return new DiscDesign(p, h, lambda, limits, profile,
+            DiscHoles.CentreHole(h), DiscHoles.OutputHoles(p, h), results);
     }
 
-    // The geometry conditions from ALGORITHMS.md sections 3 and 5.
-    // Each failed check adds a plain-English warning.
+    private static double Radius(Point2D pt) => Math.Sqrt(pt.X * pt.X + pt.Y * pt.Y);
+
+    // The geometry conditions from ALGORITHMS.md sections 3, 5 and 6.
+    // Each failed check adds a plain-English warning. Design() stops all of these from
+    // happening; they stay as a backstop in case a limit is ever wrong.
     public static List<string> DesignChecks(DriveParameters p, HoleParameters h, List<Point2D> profile)
     {
         var warnings = new List<string>();
@@ -29,6 +80,12 @@ public static class CalculateAll
         if (p.Eccentricity * p.PinCount >= p.R)
         {
             warnings.Add("Eccentricity is too large for this pin circle: the lobes loop over themselves (E x N must be less than R).");
+        }
+
+        // Undercut: if the pin-centre path bends tighter than Rr, the profile folds into sharp points.
+        else if (DesignLimits.TipRadius(p.R, p.PinCount, p.Eccentricity, p.Rr) <= 0)
+        {
+            warnings.Add("Lobe tips fold into sharp points (undercut): reduce the eccentricity or the pin diameter.");
         }
 
         // Housing pins must not overlap their neighbours: Rr < R sin(pi/N).
